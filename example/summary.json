@@ -1,0 +1,178 @@
+{
+  "comparison": {
+    "naive": {
+      "destination_rows": 5,
+      "distinct_leads": 2,
+      "duplicate_rows": 3,
+      "rows": [
+        {
+          "event_id": "EVT-001",
+          "lead_key": "LEAD-001",
+          "row_id": 1,
+          "source": "form",
+          "stage": "new"
+        },
+        {
+          "event_id": "EVT-001",
+          "lead_key": "LEAD-001",
+          "row_id": 2,
+          "source": "form",
+          "stage": "new"
+        },
+        {
+          "event_id": "EVT-002",
+          "lead_key": "LEAD-001",
+          "row_id": 3,
+          "source": "form",
+          "stage": "new"
+        },
+        {
+          "event_id": "EVT-003",
+          "lead_key": "LEAD-002",
+          "row_id": 4,
+          "source": "import",
+          "stage": "new"
+        },
+        {
+          "event_id": "EVT-003",
+          "lead_key": "LEAD-002",
+          "row_id": 5,
+          "source": "import",
+          "stage": "new"
+        }
+      ],
+      "rows_per_lead": {
+        "LEAD-001": 3,
+        "LEAD-002": 2
+      }
+    },
+    "replay_safe": {
+      "destination_rows": 2,
+      "distinct_leads": 2,
+      "duplicate_rows": 0,
+      "rows": [
+        {
+          "first_event_id": "EVT-001",
+          "lead_key": "LEAD-001",
+          "source": "form",
+          "stage": "new"
+        },
+        {
+          "first_event_id": "EVT-003",
+          "lead_key": "LEAD-002",
+          "source": "import",
+          "stage": "new"
+        }
+      ],
+      "rows_per_lead": {
+        "LEAD-001": 1,
+        "LEAD-002": 1
+      }
+    }
+  },
+  "concurrent_duplicate": {
+    "deliveries": 2,
+    "destination_rows_added": 1,
+    "receipt_rows_added": 1,
+    "replayed": 1
+  },
+  "different_event_same_lead": {
+    "event_id": "EVT-002",
+    "lead_key": "LEAD-001",
+    "outcome": "already_exists",
+    "reason": null,
+    "replayed": false
+  },
+  "lost_response": {
+    "retry": {
+      "event_id": "EVT-001",
+      "lead_key": "LEAD-001",
+      "outcome": "created",
+      "reason": null,
+      "replayed": true
+    },
+    "rows_after_retry": 1,
+    "rows_before_retry": 1,
+    "worker_exit": 75
+  },
+  "passed": true,
+  "receipts": [
+    {
+      "event_id": "EVT-001",
+      "lead_key": "LEAD-001",
+      "outcome": "created",
+      "reason": null
+    },
+    {
+      "event_id": "EVT-002",
+      "lead_key": "LEAD-001",
+      "outcome": "already_exists",
+      "reason": null
+    },
+    {
+      "event_id": "EVT-003",
+      "lead_key": "LEAD-002",
+      "outcome": "created",
+      "reason": null
+    },
+    {
+      "event_id": "EVT-004",
+      "lead_key": "LEAD-002",
+      "outcome": "held_conflict",
+      "reason": "lead_profile_conflict"
+    },
+    {
+      "event_id": "EVT-005",
+      "lead_key": null,
+      "outcome": "held_ambiguous",
+      "reason": "ambiguous_lead"
+    },
+    {
+      "event_id": "EVT-006",
+      "lead_key": "LEAD-003",
+      "outcome": "held_invalid",
+      "reason": "invalid_stage"
+    }
+  ],
+  "rerun": {
+    "deliveries": 9,
+    "replayed": 9,
+    "state_unchanged": true
+  },
+  "review": {
+    "by_reason": {
+      "ambiguous_lead": 1,
+      "event_id_reused": 1,
+      "invalid_stage": 1,
+      "lead_profile_conflict": 1
+    },
+    "rows": [
+      {
+        "event_id": "EVT-001",
+        "lead_key": "LEAD-001",
+        "outcome": "held_conflict",
+        "reason": "event_id_reused"
+      },
+      {
+        "event_id": "EVT-004",
+        "lead_key": "LEAD-002",
+        "outcome": "held_conflict",
+        "reason": "lead_profile_conflict"
+      },
+      {
+        "event_id": "EVT-005",
+        "lead_key": null,
+        "outcome": "held_ambiguous",
+        "reason": "ambiguous_lead"
+      },
+      {
+        "event_id": "EVT-006",
+        "lead_key": "LEAD-003",
+        "outcome": "held_invalid",
+        "reason": "invalid_stage"
+      }
+    ],
+    "total": 4
+  },
+  "schema_version": 1
+}
