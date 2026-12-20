@@ -1,5 +1,7 @@
 # Webhook duplicate-lead recovery
 
+![Five fictional webhook deliveries become two distinct lead rows in a duplicate lead recovery test.](evidence/cover.png)
+
 A lead intake can receive the same delivery twice after a timeout. The same lead can also arrive under a second delivery ID. This demo replays five deliveries representing two fictional leads. Blind inserts create five destination rows. The SQLite recovery path creates two, with zero duplicate rows.
 
 ![Replay comparison showing destination rows and review holds](docs/replay.png)
